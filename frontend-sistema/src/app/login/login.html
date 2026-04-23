@@ -1,0 +1,36 @@
+<div class="login-container">
+  <div class="login-card">
+    
+    <img src="https://i.postimg.cc/kX4cYgnm/logo.png" alt="Logo Institución" class="logo-institucion">
+
+    <h3>INICIAR SESIÓN</h3>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <div class="input-group mb-4">
+        <span class="input-group-text">
+          <i class="bi bi-person-fill icono-input"></i>
+        </span>
+        <input type="text" class="form-control" placeholder="Usuario" formControlName="usuario">
+      </div>
+
+      <div class="input-group mb-4">
+        <span class="input-group-text">
+          <i class="bi bi-lock-fill icono-input"></i>
+        </span>
+        <input type="password" class="form-control" placeholder="Contraseña" formControlName="password">
+      </div>
+
+      <div *ngIf="mensajeError" class="alert alert-danger py-2 mb-3 rounded-pill" role="alert">
+        <small><i class="bi bi-exclamation-circle-fill"></i> {{ mensajeError }}</small>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-guinda" [disabled]="loginForm.invalid">
+          INGRESAR
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

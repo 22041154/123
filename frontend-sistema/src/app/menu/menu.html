@@ -1,0 +1,37 @@
+<nav class="navbar shadow-sm bg-white fixed-top">
+  <div class="container-fluid">
+    <button class="btn boton-hamburguesa" (click)="toggleMenu()">
+      <i class="bi bi-list"></i> 
+    </button>
+  </div>
+</nav>
+
+<div class="menu-overlay" *ngIf="menuAbierto" (click)="toggleMenu()"></div>
+
+<div class="sidebar" [class.abierto]="menuAbierto">
+  <div class="sidebar-header text-center">
+    <h5 class="fw-bold texto-guinda mt-3">Menú Principal</h5>
+  </div>
+
+  <ul class="nav flex-column sidebar-nav mt-3">
+    
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/usuarios" routerLinkActive="active" (click)="toggleMenu()">
+        <i class="bi bi-people-fill me-3"></i> Mi Equipo
+      </a>
+    </li>
+
+    <li class="nav-item mt-2">
+      <a class="nav-link" routerLink="/formulario" routerLinkActive="active" (click)="toggleMenu()">
+        <i class="bi bi-ui-checks me-3"></i> Formulario
+      </a>
+    </li>
+
+  </ul>
+
+  <div class="sidebar-footer">
+    <a class="nav-link text-danger fw-bold" (click)="cerrarSesion()" style="cursor: pointer;">
+      <i class="bi bi-box-arrow-right me-3"></i> Cerrar Sesión
+    </a>
+  </div>
+</div>

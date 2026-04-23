@@ -1,0 +1,55 @@
+<app-menu></app-menu>
+<div class="container mt-5 pt-5">
+  <div class="row">
+    <div class="col-md-5">
+      <div class="card shadow border-0 rounded-4 p-4">
+        <h4 class="text-center fw-bold" style="color: #621231;">REGISTRAR USUARIOS</h4>
+        <p class="text-muted text-center small">Máximo 5 personas por departamento</p>
+        
+        <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Nombre de Usuario</label>
+            <input type="text" class="form-control rounded-pill" formControlName="usuario">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Contraseña</label>
+            <input type="password" class="form-control rounded-pill" formControlName="password">
+          </div>
+          
+          <div *ngIf="error" class="alert alert-danger small py-2">{{error}}</div>
+
+          <button type="submit" class="btn w-100 rounded-pill fw-bold text-white" 
+                  style="background-color: #1F3564;"
+                  [disabled]="registroForm.invalid || listaUsuarios.length >= 5">
+            AGREGAR USUARIO
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="card shadow border-0 rounded-4 p-4">
+        <h4 class="fw-bold" style="color: #621231;">LISTA DE USUARIOS</h4>
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Rol</th>
+              <th>Estatus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of listaUsuarios">
+              <td>{{user.usuario}}</td>
+              <td><span class="badge" [ngClass]="user.rol === 'admin' ? 'bg-danger' : 'bg-primary'">{{user.rol}}</span></td>
+              <td class="text-success fw-bold">Activo</td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="listaUsuarios.length >= 5" class="alert alert-warning small mt-2">
+          Límite de equipo alcanzado (5/5).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

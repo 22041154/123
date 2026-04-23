@@ -1,0 +1,83 @@
+.texto-guinda {
+  color: #621231;
+}
+
+.boton-hamburguesa {
+  color: #621231;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  padding: 0 10px;
+}
+
+.boton-hamburguesa:focus {
+  box-shadow: none;
+}
+
+/* --- ESTILOS DEL MENÚ LATERAL --- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px; /* Escondido a la izquierda */
+  width: 300px;
+  height: 100vh;
+  background-color: white;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+  transition: left 0.3s ease-in-out;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cuando la variable menuAbierto es true, se recorre a 0 */
+.sidebar.abierto {
+  left: 0; 
+}
+
+.sidebar-header {
+  padding: 30px 20px 10px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* --- DISEÑO ESTILO GOOGLE MEET --- */
+.sidebar-nav .nav-link {
+  color: #555;
+  font-weight: 500;
+  padding: 14px 24px;
+  /* Redondeado solo de la derecha */
+  border-radius: 0 50px 50px 0; 
+  margin-right: 20px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.sidebar-nav .nav-link:hover {
+  background-color: #f1f3f4;
+}
+
+.sidebar-nav .nav-link.active {
+  background-color: #fce8e6; 
+  color: #621231;
+  font-weight: bold;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.sidebar-footer .nav-link:hover {
+  background-color: #ffebee;
+  border-radius: 50px;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.4);
+  z-index: 1040; 
+}

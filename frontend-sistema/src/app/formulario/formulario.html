@@ -1,0 +1,386 @@
+<app-menu class="d-print-none"></app-menu>
+
+<div class="linea-guinda"></div>
+
+<div class="container mt-4" style="max-width: 950px;">
+  
+  <div *ngIf="pasoActual < 6" class="progress mb-3 shadow-sm d-print-none" style="height: 25px; border-radius: 5px; background-color: #e9ecef;">
+  <div class="progress-bar progress-bar-striped progress-bar-animated bg-guinda text-start px-3 fw-bold" 
+       role="progressbar" 
+       [style.width]="(pasoActual * 20) + '%'" 
+       style="font-size: 0.85rem;">
+       
+    <span *ngIf="pasoActual === 1">Conteo General (20%)</span>
+    <span *ngIf="pasoActual === 2">Conectividad a internet (40%)</span>
+    <span *ngIf="pasoActual === 3">Inventario Técnico (60%)</span>
+    <span *ngIf="pasoActual === 4">Infraestructura (80%)</span>
+    <span *ngIf="pasoActual === 5">Servicios y Periféricos (100%)</span>
+    
+  </div>
+</div>
+
+  <div class="card shadow-sm border-0 rounded-2 mb-5">
+    <div class="card-body p-4">
+      
+      <div *ngIf="pasoActual === 1">
+        <h4 class="fw-bold" style="color: #1a237e;">RECURSOS INFORMÁTICOS</h4>
+        <p class="text-muted small mb-4">Información sobre el equipamiento de cómputo de la <strong>institución</strong></p>
+        <hr class="mb-4">
+
+        <form [formGroup]="paso1Form" (ngSubmit)="guardarPaso1()">
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <label class="fw-bold small mb-2">En Operación</label>
+              <input type="number" class="form-control" placeholder="Ej. 15" formControlName="enOperacion">
+            </div>
+            <div class="col-md-4">
+              <label class="fw-bold small mb-2">En Reparación</label>
+              <input type="number" class="form-control" placeholder="Ej. 2" formControlName="enReparacion">
+            </div>
+            <div class="col-md-4">
+              <label class="fw-bold small mb-2">Guardadas / Reserva</label>
+              <input type="number" class="form-control" placeholder="Ej. 0" formControlName="guardadas">
+            </div>
+          </div>
+          <hr class="mb-4">
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn text-white px-4 py-2" style="background-color: #1a237e; border-radius: 5px;" [disabled]="paso1Form.invalid">
+              Guardar y Continuar <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="pasoActual === 2">
+        <h4 class="fw-bold" style="color: #1a237e;">RECURSOS INFORMÁTICOS</h4>
+        <p class="text-muted small mb-4">En base a las computadoras en operación de la <strong>institución</strong> complete la información</p>
+        <hr class="mb-4">
+
+        <form [formGroup]="paso2Form" (ngSubmit)="guardarPaso2()">
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-pc-display-horizontal me-2"></i> DISTRIBUCIÓN POR USO</h6>
+          <p class="text-muted small mb-3">Clasificación de computadoras en operación según uso y tipo</p>
+          
+          <div class="row mb-5">
+            <div class="col-md-3"><label class="fw-bold small mb-2">Educativo</label><input type="number" class="form-control" formControlName="usoEducativo"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Docente</label><input type="number" class="form-control" formControlName="usoDocente"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Administrativo</label><input type="number" class="form-control" formControlName="usoAdministrativo"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL</label><input type="text" class="form-control bg-light fw-bold" [value]="totalUso" readonly></div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-wifi me-2"></i> CON ACCESO A INTERNET</h6>
+          <p class="text-muted small mb-3">En base a la pregunta anterior indique cuantas cuentan con acceso a internet</p>
+          
+          <div class="row mb-4">
+            <div class="col-md-3"><label class="fw-bold small mb-2">Educativo (Con Red)</label><input type="number" class="form-control" formControlName="redEducativo"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Docente (Con Red)</label><input type="number" class="form-control" formControlName="redDocente"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Admin. (Con Red)</label><input type="number" class="form-control" formControlName="redAdministrativo"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL CON RED</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalRed" readonly></div>
+          </div>
+          <hr class="mb-4">
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-light px-4 py-2 border" (click)="regresar()"><i class="bi bi-arrow-left me-2"></i> Regresar</button>
+            <button type="submit" class="btn text-white px-4 py-2" style="background-color: #1a237e; border-radius: 5px;" [disabled]="paso2Form.invalid">Guardar y Continuar <i class="bi bi-arrow-right ms-2"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="pasoActual === 3">
+        <h4 class="fw-bold" style="color: #1a237e;">ESPECIFICACIONES TÉCNICAS</h4>
+        <p class="text-muted small mb-4">Características técnicas del equipo de cómputo de la <strong>institución</strong></p>
+        <hr class="mb-4">
+
+        <form [formGroup]="paso3Form" (ngSubmit)="guardarPaso3()">
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-pc-display me-2"></i> 1. TIPO DE EQUIPO</h6>
+          <p class="text-muted small mb-3">Del total de computadoras para <strong>uso educativo en operación ({{ paso2Form.value.usoEducativo || 0 }})</strong>, desglóselas por tipo:</p>
+          <div class="row mb-4">
+            <div class="col-md-3"><label class="fw-bold small mb-2">Escritorio (con CPU)</label><input type="number" class="form-control" formControlName="tipoEscritorio"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Portátiles</label><input type="number" class="form-control" formControlName="tipoPortatil"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Terminales</label><input type="number" class="form-control" formControlName="tipoTerminal"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL EQUIPOS</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalEquipos" readonly></div>
+          </div>
+
+          <div class="alert mb-4" style="background-color: #f4f6fc; color: #1a237e; border-left: 4px solid #1a237e;">
+            <i class="bi bi-info-circle-fill me-2"></i> De las computadoras para <strong>uso educativo en operación ({{ paso2Form.value.usoEducativo || 0 }})</strong>, desglóselas según sus características a continuación:
+          </div>
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-memory me-2"></i> 2. MEMORIA RAM</h6>
+          <p class="text-muted small mb-3">Capacidad de memoria instalada en los equipos</p>
+          <div class="row mb-4">
+            <div class="col-md-3"><label class="fw-bold small mb-2">1GB a menos de 4GB</label><input type="number" class="form-control" formControlName="ram1a4"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">De 4 a 16GB</label><input type="number" class="form-control" formControlName="ram4a16"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">16GB o más</label><input type="number" class="form-control" formControlName="ram16mas"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL RAM</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalRam" readonly></div>
+          </div>
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-windows me-2"></i> 3. SISTEMA OPERATIVO</h6>
+          <p class="text-muted small mb-3">Versión del software principal instalado</p>
+          <div class="row mb-4">
+            <div class="col-md-3"><label class="fw-bold small mb-2">Windows</label><input type="number" class="form-control" formControlName="soWindows"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Mac OS</label><input type="number" class="form-control" formControlName="soMac"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Linux u otros</label><input type="number" class="form-control" formControlName="soLinux"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL S.O.</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalSO" readonly></div>
+          </div>
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-device-hdd me-2"></i> 4. DISCO DURO</h6>
+          <p class="text-muted small mb-3">Capacidad de almacenamiento interno</p>
+          <div class="row mb-4">
+            <div class="col-md-3"><label class="fw-bold small mb-2">128GB o menos</label><input type="number" class="form-control" formControlName="dd128"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">129 a 500GB</label><input type="number" class="form-control" formControlName="dd129a500"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">Más de 500GB</label><input type="number" class="form-control" formControlName="dd500mas"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL DISCOS</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalDisco" readonly></div>
+          </div>
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-hourglass-split me-2"></i> 5. ANTIGÜEDAD DEL EQUIPO</h6>
+          <p class="text-muted small mb-3">Años de servicio de los equipos de cómputo</p>
+          <div class="row mb-5">
+            <div class="col-md-3"><label class="fw-bold small mb-2">2 años o menos</label><input type="number" class="form-control" formControlName="ant2menos"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">De 3 a 4 años</label><input type="number" class="form-control" formControlName="ant3a4"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2">5 años o más</label><input type="number" class="form-control" formControlName="ant5mas"></div>
+            <div class="col-md-3"><label class="fw-bold small mb-2 text-muted">TOTAL ANTIGÜEDAD</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalAntiguedad" readonly></div>
+          </div>
+          <hr class="mb-4">
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-light px-4 py-2 border" (click)="regresar()"><i class="bi bi-arrow-left me-2"></i> Regresar</button>
+            <button type="submit" class="btn text-white px-4 py-2" style="background-color: #1a237e; border-radius: 5px;" [disabled]="paso3Form.invalid">Guardar y Continuar <i class="bi bi-arrow-right ms-2"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="pasoActual === 4">
+        <h4 class="fw-bold" style="color: #1a237e;">CONECTIVIDAD</h4>
+        <p class="text-muted small mb-4">Detalle de la infraestructura de red y adquisición de equipos de la <strong>institución</strong></p>
+        <hr class="mb-4">
+
+        <form [formGroup]="paso4Form" (ngSubmit)="guardarPaso4()">
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-bag-check me-2"></i> 1. TIPO DE ADQUISICIÓN</h6>
+          <p class="text-muted small mb-3">Especifique cómo fueron adquiridos los equipos reportados</p>
+          <div class="row mb-4">
+            <div class="col"><label class="fw-bold small mb-2">Rentada</label><input type="number" class="form-control" formControlName="adqRentada"></div>
+            <div class="col"><label class="fw-bold small mb-2">Comprada</label><input type="number" class="form-control" formControlName="adqComprada"></div>
+            <div class="col"><label class="fw-bold small mb-2">Préstamo</label><input type="number" class="form-control" formControlName="adqPrestamo"></div>
+            <div class="col"><label class="fw-bold small mb-2">Donada</label><input type="number" class="form-control" formControlName="adqDonada"></div>
+            <div class="col"><label class="fw-bold small mb-2 text-muted">TOTAL</label><input type="text" class="form-control bg-light fw-bold text-danger" [value]="totalAdquisicion" readonly></div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-building me-2"></i> 2. UBICACIÓN DE EQUIPOS</h6>
+          <p class="text-muted small mb-3">De las computadoras para <strong>uso educativo en operación ({{ paso2Form.value.usoEducativo || 0 }})</strong>, escriba cuántas se encuentran en el aula o el laboratorio de cómputo:</p>
+          <div class="row mb-4">
+            <div class="col-md-4"><label class="fw-bold small mb-2">En Aula o Laboratorio</label><input type="number" class="form-control" formControlName="ubicacionAula"></div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-diagram-3 me-2"></i> 3. CONECTIVIDAD DE RED LOCAL</h6>
+          <p class="text-muted small mb-3">De las computadoras para <strong>uso educativo en operación ({{ paso2Form.value.usoEducativo || 0 }})</strong>, escriba cuántas están conectadas a una red local:</p>
+          <div class="row mb-4">
+            <div class="col-md-4"><label class="fw-bold small mb-2"><i class="bi bi-wifi"></i> Conectadas (Con Internet)</label><input type="number" class="form-control" formControlName="lanConInternet"></div>
+            <div class="col-md-4"><label class="fw-bold small mb-2"><i class="bi bi-wifi-off"></i> Conectadas (Sin Internet)</label><input type="number" class="form-control" formControlName="lanSinInternet"></div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-router me-2"></i> 4. MEDIO DE CONEXIÓN A INTERNET</h6>
+          <p class="text-muted small mb-3">Seleccione el medio de conexión a internet principal que tienen las computadoras:</p>
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <select class="form-select" formControlName="medioConexion">
+                <option value="" disabled selected>Seleccione una opción...</option>
+                <option value="Red dedicada">Red dedicada</option>
+                <option value="Internet por cable">Internet por cable</option>
+                <option value="Vía satélite">Vía satélite</option>
+                <option value="Señal abierta Wi-Fi">Señal abierta Wi-Fi</option>
+                <option value="Línea telefónica">Línea telefónica</option>
+                <option value="No sabe">No sabe</option>
+                <option value="Otro medio">Otro medio</option>
+              </select>
+            </div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-speedometer2 me-2"></i> 5. VELOCIDAD DE CONEXIÓN</h6>
+          <p class="text-muted small mb-3">Seleccione la velocidad de conexión con la que cuentan las computadoras:</p>
+          <div class="row mb-5">
+            <div class="col-md-6">
+              <select class="form-select" formControlName="velocidadConexion">
+                <option value="" disabled selected>Seleccione una opción...</option>
+                <option value="Menos de 6mb">Menos de 6 MB</option>
+                <option value="De 6 a 10mb">De 6 a 10 MB</option>
+                <option value="De 11 a 25mb">De 11 a 25 MB</option>
+                <option value="De 26 a 100mb">De 26 a 100 MB</option>
+                <option value="Más de 100mb">Más de 100 MB</option>
+              </select>
+            </div>
+          </div>
+          <hr class="mb-4">
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-light px-4 py-2 border" (click)="regresar()"><i class="bi bi-arrow-left me-2"></i> Regresar</button>
+            <button type="submit" class="btn text-white px-4 py-2" style="background-color: #1a237e; border-radius: 5px;" [disabled]="paso4Form.invalid">Guardar y Continuar <i class="bi bi-arrow-right ms-2"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="pasoActual === 5">
+        <h4 class="fw-bold" style="color: #1a237e;">SERVICIOS Y PERIFÉRICOS</h4>
+        <p class="text-muted small mb-4">Detalles sobre impresión, conectividad pública y servidores de la <strong>institución</strong></p>
+        <hr class="mb-4">
+
+        <form [formGroup]="paso5Form" (ngSubmit)="guardarPaso5()">
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-printer me-2"></i> 1. IMPRESORAS</h6>
+          <p class="text-muted small mb-3">Disponibilidad de servicios de impresión para estudiantes</p>
+          
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input fs-5" type="checkbox" formControlName="tieneImpresora" id="tieneImpresora" style="cursor: pointer;">
+            <label class="form-check-label ms-2 mt-1 fw-bold" for="tieneImpresora">¿El aula o laboratorio de cómputo tiene impresora para uso de estudiantes?</label>
+          </div>
+          
+          <div class="form-check form-switch mb-5 ms-4" *ngIf="paso5Form.get('tieneImpresora')?.value">
+            <input class="form-check-input fs-6" type="checkbox" formControlName="impresionGratuita" id="impresionGratuita" style="cursor: pointer;">
+            <label class="form-check-label ms-2 mt-1 text-primary" for="impresionGratuita">¿Las impresiones son gratuitas para los estudiantes?</label>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-broadcast me-2"></i> 2. WI-FI PÚBLICO</h6>
+          <p class="text-muted small mb-3">Acceso inalámbrico en áreas comunes</p>
+          
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input fs-5" type="checkbox" formControlName="tieneWifiPublico" id="tieneWifiPublico" style="cursor: pointer;">
+            <label class="form-check-label ms-2 mt-1 fw-bold" for="tieneWifiPublico">¿La escuela, facultad o unidad académica cuenta con internet inalámbrico Wi-Fi en sus áreas públicas?</label>
+          </div>
+
+          <div class="ms-4 mb-5" *ngIf="paso5Form.get('tieneWifiPublico')?.value">
+            <p class="small text-primary fw-bold mb-2">Marque quiénes tienen acceso a esta red Wi-Fi:</p>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" formControlName="wifiAlumnos" id="wifiAlumnos">
+              <label class="form-check-label" for="wifiAlumnos">Alumnos y alumnas</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" formControlName="wifiDocentes" id="wifiDocentes">
+              <label class="form-check-label" for="wifiDocentes">Docentes</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" formControlName="wifiAdministrativos" id="wifiAdmin">
+              <label class="form-check-label" for="wifiAdmin">Administrativos</label>
+            </div>
+          </div>
+          <hr class="mb-4">
+
+          <h6 class="fw-bold" style="color: #1a237e;"><i class="bi bi-server me-2"></i> 3. SERVIDORES</h6>
+          <p class="text-muted small mb-3">Infraestructura propia de alojamiento de datos</p>
+
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input fs-5" type="checkbox" formControlName="tieneServidores" id="tieneServidores" style="cursor: pointer;">
+            <label class="form-check-label ms-2 mt-1 fw-bold" for="tieneServidores">¿La escuela, facultad o unidad académica tiene servidores?</label>
+          </div>
+
+          <div class="row ms-2 mb-5" *ngIf="paso5Form.get('tieneServidores')?.value">
+            <div class="col-md-5">
+              <label class="fw-bold small mb-2 text-primary">¿Cuántos servidores tiene en total?</label>
+              <input type="number" class="form-control" placeholder="Ej. 3" formControlName="cantidadServidores">
+            </div>
+            <div class="col-md-7">
+              <label class="fw-bold small mb-2 text-primary">De esos servidores, ¿Cuántas son computadoras habilitadas para tal fin?</label>
+              <input type="number" class="form-control" placeholder="Ej. 1" formControlName="servidoresHabilitados">
+            </div>
+          </div>
+          <hr class="mb-4">
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-light px-4 py-2 border" (click)="regresar()"><i class="bi bi-arrow-left me-2"></i> Regresar</button>
+            <button type="submit" class="btn text-white px-4 py-2" style="background-color: #1a237e; border-radius: 5px;" [disabled]="paso5Form.invalid">
+              <i class="bi bi-box-arrow-down me-2"></i> Guardar y Finalizar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="pasoActual === 6">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h4 class="fw-bold" style="color: #1a237e;"><i class="bi bi-file-earmark-text"></i> REPORTE DE INVENTARIO</h4>
+            <p class="text-muted small mb-0">Resumen de los datos recabados en el sistema.</p>
+          </div>
+          <button class="btn btn-outline-secondary d-print-none" (click)="imprimirReporte()">
+            <i class="bi bi-printer me-2"></i> Imprimir Reporte
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle" style="font-size: 0.9rem;">
+            <thead class="text-center" style="background-color: #f4f6fc; color: #1a237e;">
+              <tr>
+                <th style="width: 25%;" class="py-2">Categoría</th>
+                <th style="width: 55%;" class="py-2">Indicador</th>
+                <th style="width: 20%;" class="py-2">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td rowspan="3" class="fw-bold bg-light">1. Conteo General</td>
+                <td>Equipos en Operación</td>
+                <td class="text-center fw-bold text-primary">{{ paso1Form.value.enOperacion }}</td>
+              </tr>
+              <tr><td>Equipos en Reparación</td><td class="text-center">{{ paso1Form.value.enReparacion }}</td></tr>
+              <tr><td>Guardadas / En Reserva</td><td class="text-center">{{ paso1Form.value.guardadas }}</td></tr>
+
+              <tr>
+                <td rowspan="4" class="fw-bold bg-light">2. Conectividad y Uso</td>
+                <td>Total de equipos de Uso Educativo</td>
+                <td class="text-center fw-bold">{{ paso2Form.value.usoEducativo }}</td>
+              </tr>
+              <tr><td>Uso Educativo conectados a Internet</td><td class="text-center text-success">{{ paso2Form.value.redEducativo }}</td></tr>
+              <tr><td>Total de equipos de Uso Docente</td><td class="text-center fw-bold">{{ paso2Form.value.usoDocente }}</td></tr>
+              <tr><td>Total de equipos de Uso Administrativo</td><td class="text-center fw-bold">{{ paso2Form.value.usoAdministrativo }}</td></tr>
+
+              <tr>
+                <td rowspan="5" class="fw-bold bg-light">3. Especificaciones (Educativo)</td>
+                <td>Equipos de Escritorio (con CPU)</td><td class="text-center">{{ paso3Form.value.tipoEscritorio }}</td>
+              </tr>
+              <tr><td>Equipos Portátiles</td><td class="text-center">{{ paso3Form.value.tipoPortatil }}</td></tr>
+              <tr><td>RAM Principal (Rango más alto)</td><td class="text-center">{{ paso3Form.value.ram16mas }} equipos c/ 16GB+</td></tr>
+              <tr><td>S.O. Principal (Windows)</td><td class="text-center">{{ paso3Form.value.soWindows }} equipos</td></tr>
+              <tr><td>Disco Duro (Más de 500GB)</td><td class="text-center">{{ paso3Form.value.dd500mas }} equipos</td></tr>
+
+              <tr>
+                <td rowspan="4" class="fw-bold bg-light">4. Infraestructura</td>
+                <td>Ubicados en Aula / Laboratorio</td><td class="text-center">{{ paso4Form.value.ubicacionAula }}</td>
+              </tr>
+              <tr><td>Conexión LAN sin Internet</td><td class="text-center text-danger">{{ paso4Form.value.lanSinInternet }}</td></tr>
+              <tr><td>Medio de Conexión Principal</td><td class="text-center">{{ paso4Form.value.medioConexion || 'N/A' }}</td></tr>
+              <tr><td>Velocidad Contratada</td><td class="text-center">{{ paso4Form.value.velocidadConexion || 'N/A' }}</td></tr>
+
+              <tr>
+                <td rowspan="5" class="fw-bold bg-light">5. Servicios y Periféricos</td>
+                <td>¿Cuenta con Impresoras para alumnos?</td>
+                <td class="text-center">
+                  <span class="badge" [ngClass]="paso5Form.value.tieneImpresora ? 'bg-success' : 'bg-secondary'">
+                    {{ paso5Form.value.tieneImpresora ? 'SÍ' : 'NO' }}
+                  </span>
+                </td>
+              </tr>
+              <tr><td>¿Impresiones Gratuitas?</td><td class="text-center">{{ paso5Form.value.impresionGratuita ? 'Sí' : 'No' }}</td></tr>
+              <tr><td>¿Cuenta con Wi-Fi Público?</td><td class="text-center">{{ paso5Form.value.tieneWifiPublico ? 'Sí' : 'No' }}</td></tr>
+              <tr><td>¿Tiene Servidores Propios?</td><td class="text-center">{{ paso5Form.value.tieneServidores ? 'Sí' : 'No' }}</td></tr>
+              <tr><td>Cantidad de Servidores Habilitados</td><td class="text-center fw-bold">{{ paso5Form.value.cantidadServidores || 0 }}</td></tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="mb-4 d-print-none">
+
+        <div class="d-flex justify-content-end d-print-none">
+          <button type="button" class="btn text-white px-5 py-2 fw-bold" style="background-color: #621231; border-radius: 5px;" (click)="finalizarCenso()">
+            <i class="bi bi-check-circle me-2"></i> Finalizar y Salir
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
